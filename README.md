@@ -49,6 +49,9 @@ RUN
 | `common.asm` | shared routines (`clear_screen`, `print_text`, `draw_big`), shared tables (row×40 lookup, 3×5 block font, wash/pulse/fade color ramps), shared variables |
 | `music.asm` | SID music driver: three-voice pattern player (bass, drums, echo lead) with the note/pattern tables of the *Impostor* tune, `music_init` (SID setup + song restart), `music_play` (ticked once per frame), mute/unmute |
 | `slide1.asm` … `slide5.asm` | one file per slide: `sN_init` (draws the screen), `sN_update` (runs once per frame), plus slide-local data and variables |
+| `assets_src/bigfont.aseprite` | the giant T, T, G letters of slide 1, a hires character set; edit it in the WarpEngine Toolbox's Paint (or Aseprite/LibreSprite) |
+| `gfx/*.asm` | generated from `assets_src` by *WarpEngine: Export Sprite*; do not edit them by hand |
+| `.warpengine/paint.json` | the project's shared C64 colors for Paint (background black) |
 
 Everything is assembled in a single ACME pass, so labels can be referenced freely across files.
 

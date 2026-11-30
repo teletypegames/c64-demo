@@ -219,14 +219,9 @@ dp_loop:
 
 ; ---- data ----
 
-; 8x8 bitmaps of the giant letters (one byte per row, MSB = left pixel)
-bigfont:
-    ; T
-    !byte $ff, $ff, $3c, $3c, $3c, $3c, $3c, $3c
-    ; T
-    !byte $ff, $ff, $3c, $3c, $3c, $3c, $3c, $3c
-    ; G
-    !byte $7e, $c3, $c0, $c0, $cf, $c3, $c3, $7e
+; 8x8 bitmaps of the giant letters T, T, G (one byte per row, MSB = left
+; pixel): assets_src/bigfont.aseprite, exported by WarpEngine Paint
+!source "gfx/bigfont.asm"
 
 letter_off:              ; column offset of each letter (8 wide + 2 gap)
     !byte 0, 10, 20

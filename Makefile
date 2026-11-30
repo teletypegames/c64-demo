@@ -7,7 +7,7 @@ PROJECT = c64-demo
 ASM    = acme
 EMU    = x64sc
 SRC    = main.asm
-SRCS   = $(wildcard *.asm)
+SRCS   = $(wildcard *.asm) $(wildcard gfx/*.asm)
 TARGET = main.prg
 
 METADATA = metadata.json
