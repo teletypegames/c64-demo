@@ -43,6 +43,7 @@ RUN
 
 | File | Contents |
 |------|----------|
+| `lib/acmelib/` | [acmelib](https://git.teletypegames.org/libs/acmelib) 1.1.0, a git subtree (never edited here): the screen clearing, text printing and big letters |
 | `main.asm` | BASIC stub, main loop, slide sequencer, keyboard scanning (SPACE / DEL / P / M); includes the other files via `!src` |
 | `defs.asm` | hardware registers (VIC-II, CIA, sprites), colors, layout/timing constants, zero page assignments, the `+prtext` / `+prbig` macros |
 | `transitions.asm` | slide transition engine: show/hide dispatch, three transition types (fade, dissolve, wipe), `wait_frame` raster sync, color snapshot/restore |

@@ -31,7 +31,9 @@ endif
 
 build: $(TARGET)
 
-$(TARGET): $(SRCS)
+include lib/acmelib/acmelib.mk
+
+$(TARGET): $(SRCS) $(ACMELIB_SRCS)
 	$(ASM) -f cbm -o $(TARGET) $(SRC)
 
 run: build

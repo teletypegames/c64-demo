@@ -11,6 +11,8 @@ RASTER  = $d012          ; current raster line
 XCTRL   = $d016          ; horizontal fine scroll + 38/40 column mode
 SCREEN  = $0400          ; screen RAM (40x25 chars)
 COLRAM  = $d800          ; color RAM
+COLOFF  = $d4            ; (>COLRAM) - (>SCREEN)
+CLS_COLOR = WHITE        ; clear_screen (acmelib) fills the color RAM with it
 CIA1_PA = $dc00          ; CIA1 port A: keyboard matrix column select
 CIA1_PB = $dc01          ; CIA1 port B: keyboard matrix row read
 
