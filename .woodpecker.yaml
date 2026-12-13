@@ -1,0 +1,23 @@
+# acmelib is a common lib, not catalog software: no WarpEngine marker, nothing is published.
+# Every push: the core/ttg separation, the Go helpers' tests, and the self-test: test/main.asm
+# (every module) assembled with ACME twice and its routines run on an emulated 6502.
+# A tag (vX.Y.Z, the same as VERSION) only on a green pipeline.
+when:
+  - event: [push, tag, pull_request, manual]
+
+steps:
+  - name: check
+    image: golang:1.24-bookworm
+    commands:
+      - sh tools/check-core-ttg.sh
+      - apt-get update -qq && apt-get install -y -qq acme >/dev/null
+      - acme --version | head -1
+      - cd tools && go vet ./... && go test ./... && cd ..
+      - cd test && go vet ./... && go test ./... && cd ..
+
+  - name: version
+    image: alpine:3.20
+    when:
+      - event: tag
+    commands:
+      - test "v$(cat VERSION)" = "$CI_COMMIT_TAG" || { echo "tag $CI_COMMIT_TAG does not match VERSION $(cat VERSION)"; exit 1; }
