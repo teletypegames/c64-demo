@@ -6,6 +6,6 @@
   "repo": "https://git.teletypegames.org/games/c64-demo",
   "site": "https://git.teletypegames.org/games/c64-demo",
   "license": "MIT",
-  "category": "game",
+  "category": "demo",
   "version": "1.0.1"
 }
